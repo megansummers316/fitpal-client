@@ -1,6 +1,6 @@
 export const instant = false;
 
-import DeleteExerciseForm from "@/app/components/deleteExerciseForm"
+import DeleteExerciseForm from "@/app/components/deleteExerciseForm";
 import { Exercise } from "@/app/types/exercise";
 
 export default async function DeleteExercisePage({ params }: { params: { id: string }}) {
