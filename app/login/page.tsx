@@ -36,7 +36,11 @@ export default function Login() {
                 body: JSON.stringify(payload),
                 credentials: 'include' //include cookies in req/res so we get jwt
             });
-            if (res.ok) {
+            if (!res.ok) {
+                setError('username', { message: 'Invalid login' });
+            } else {
+                const apiResponse = await res.json();
+                console.log('login ok');
                 router.push('/exercises');
             }
         } catch (error: unknown) {
