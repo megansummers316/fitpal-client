@@ -24,5 +24,6 @@ export function GlobalProvider({ children }: { children: ReactNode}) {
 //allow other components to call or use this context file
 export function useGlobalContext() {
     const context = useContext(GlobalContext);
+    if (!context) throw new Error('Context needs a Provider');
     return context;
 }

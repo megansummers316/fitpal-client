@@ -4,6 +4,7 @@ import { Exercise } from "@/app/types/exercise";
 import { register } from "module";
 import { useForm, Controller } from "react-hook-form";
 import Exercises from "../exercises/page";
+import { useGlobalContext } from "@/app/context/globalContext";
 
 interface FormData {
     name: string;
@@ -17,6 +18,8 @@ type Props = {
 }
 
 export default function EditExerciseForm({ id, exercise }: Props) {
+    const { username } = useGlobalContext();
+    if (!username) location.href = '/login';
     //setup react-hook-form, populating default values from exercise prop passed from parent page
     const {register, handleSubmit, formState: { errors, isSubmitSuccessful }} = useForm<FormData>({
         defaultValues: {

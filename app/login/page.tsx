@@ -2,6 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { useRouter } from 'next/navigation';
+import { useGlobalContext } from "../context/globalContext";
 
 interface LoginFormData {
     username: string;
@@ -10,6 +11,8 @@ interface LoginFormData {
 
 export default function Login() {
     const router = useRouter();
+    const { setUsername } = useGlobalContext();
+
     //set react-hook-form
     const { register, handleSubmit, setError, formState: { errors }} = useForm<LoginFormData>({
         defaultValues: {
@@ -21,30 +24,27 @@ export default function Login() {
     const onSubmit = async (data: LoginFormData) => {
         console.log(`Submitted: ${data}`) //this will say "Submitted: {object object}"
 
-        try {
-            //create json payload
-            const payload = {
-                username: data.username,
-                password: data.password
-            };
+        //create json payload
+        const payload = {
+            username: data.username,
+            password: data.password
+        };
 
-            const apiDomain: string = process.env.NEXT_PUBLIC_API_DOMAIN!;
+        const apiDomain: string = process.env.NEXT_PUBLIC_API_DOMAIN!;
 
-            const res: Response = await fetch(`${apiDomain}/users/login`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json'},
-                body: JSON.stringify(payload),
-                credentials: 'include' //include cookies in req/res so we get jwt
-            });
-            if (!res.ok) {
-                setError('username', { message: 'Invalid login' });
-            } else {
-                const apiResponse = await res.json();
-                console.log('login ok');
-                router.push('/exercises');
-            }
-        } catch (error: unknown) {
-            setError('username', {message: 'Login failed'});
+        const res: Response = await fetch(`${apiDomain}/users/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json'},
+            body: JSON.stringify(payload),
+            credentials: 'include' //include cookies in req/res so we get jwt
+        });
+        if (!res.ok) {
+            setError('username', { message: 'Invalid login' });
+        } else {
+            const apiResponse = await res.json();
+            console.log('login ok');
+            setUsername(apiResponse);
+            router.push('/exercises');
         }
     }
 
