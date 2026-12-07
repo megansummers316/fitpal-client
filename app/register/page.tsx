@@ -3,17 +3,19 @@ export default function Register() {
         <main>
             <h1>Register</h1>
             <form>
-                <label htmlFor="username">Username:</label>
-                <input type="text" id="username" name="username" placeholder="computergeek101"></input>
-
-                <label htmlFor="password">Password:</label>
-                <input type="password" id="password" name="password" placeholder="password123"></input>
-
-                <label htmlFor="passConfirm">Confirm Password:</label>
-                <input type="password" id="passConfirm" name="passConfirm"></input>
-
-                <br></br>
-                <button type="submit">Register</button>
+                <fieldset>
+                    <label htmlFor="username">Username:</label>
+                    <input type="email" />
+                </fieldset>
+                <fieldset>
+                    <label htmlFor="password">Password:</label>
+                    <input type="password"/>
+                </fieldset>
+                <fieldset>
+                    <label htmlFor="confirm">Confirm Password:</label>
+                    <input type="password"/>
+                </fieldset>
+                <button>Register</button>
             </form>
         </main>
     )
